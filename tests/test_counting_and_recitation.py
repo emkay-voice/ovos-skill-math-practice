@@ -28,7 +28,7 @@ def test_count_to_speaks_comma_joined_numbers(skill):
     skill.speak_dialog = MagicMock()
     skill.handle_count_to(_msg(number="5"))
     skill.speak_dialog.assert_called_once_with(
-        "counting", {"numbers": "1, 2, 3, 4, 5"})
+        "counting", {"numbers": "1, 2, 3, 4, 5"}, wait=True)
 
 
 def test_count_to_rejects_too_high(skill):

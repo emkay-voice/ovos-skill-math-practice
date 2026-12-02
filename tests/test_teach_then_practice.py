@@ -43,7 +43,7 @@ def test_teach_me_speaks_every_row_and_records_taught_facts(skill):
     assert skill._taught_facts[-1] == (10, 5, 50)
     # 10 rows spoken, no repeats requested
     assert skill.speak.call_count == 10
-    skill.speak_dialog.assert_called_once_with("teaching_finished", {"count": 10})
+    skill.speak_dialog.assert_called_once_with("teaching_finished", {"count": 10}, wait=True)
 
 
 def test_teach_me_repeats_a_row_when_asked(skill):

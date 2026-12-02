@@ -13,18 +13,16 @@
 # limitations under the License.
 
 """Shared pytest fixtures for the math-practice skill test suite."""
-import importlib.util
 import sys
 from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 
-_INIT_PATH = Path(__file__).resolve().parents[1] / "__init__.py"
-_spec = importlib.util.spec_from_file_location("mathpractice_skill", _INIT_PATH)
-_module = importlib.util.module_from_spec(_spec)
-sys.modules["mathpractice_skill"] = _module
-_spec.loader.exec_module(_module)
+# the package is installed (pip install -e .), so its own modules (screen.py)
+# import as they do on a device
+import ovos_skill_math_practice as _module  # noqa: E402
+sys.modules["mathpractice_skill"] = _module  # the tests' own name for it
 
 MathPractice = _module.MathPractice
 

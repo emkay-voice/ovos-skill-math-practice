@@ -39,6 +39,9 @@ from ovos_bus_client.message import Message
 from ovos_bus_client.session import SessionManager
 from ovos_workshop.skills import OVOSSkill
 from ovos_workshop.decorators import intent_handler
+
+from . import board
+from .screen import QuizScreen, choices
 from numtag import Kind, Reason, UnsupportedLanguageError, tag_numbers
 
 NUM_QUIZ_QUESTIONS = 5
@@ -635,6 +638,9 @@ def stoppable(handler):
             self.log.info(f"no answer, ending in session {sid}")
             self.speak_dialog("quiz_no_answer")
         finally:
+            screen = self.__dict__.get("_screen")
+            if screen is not None:
+                screen.end()
             state["active"].discard(sid)
             state["requested"].discard(sid)
             state["local"].sid = None
@@ -710,6 +716,41 @@ class MathPractice(OVOSSkill):
         self._taught_facts = []
         self._taught_operation = "multiply"
 
+    # ------------------------------------------------------------------
+    # The screen (screen.py, board.py): the problem in big numbers, the
+    # answer, dots to count for small numbers, and the score. Every picture
+    # is optional - without a screen the quiz is the same.
+    # ------------------------------------------------------------------
+
+    @property
+    def screen(self):
+        return self.__dict__.get("_screen") or QuizScreen()
+
+    def _start_screen(self, total=None):
+        self._screen = QuizScreen(self, total)
+        return self._screen
+
+    def _problem_picture(self, parts, answer=None, ok=None):
+        body = board.problem(parts, self.lang, answer, ok, y=190 if answer is None else 150)
+        if answer is not None and len(parts) == 3:
+            body += board.dots(parts[1], parts[0], parts[2], top=210, bottom=390)
+        return body
+
+    def _show_question(self, parts):
+        self.screen.question(self._problem_picture(parts))
+
+    def _show_answer(self, parts, answer, ok):
+        self.screen.answered(self._problem_picture(parts, answer, ok), ok)
+
+    def _estimate_picture(self, parts, choice_values, picked=None, correct=None):
+        body = board.problem(parts, self.lang, y=120)
+        options = [board.num(v, self.lang) for v in choice_values]
+        return body + choices(options, top=170, picked=picked, correct=correct, size=30)
+
+    def _finish(self, correct_count, total):
+        self.screen.finish(correct_count, total)
+        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": total})
+
     def _speak_number_not_understood(self):
         self.speak_dialog("number_not_understood")
 
@@ -769,15 +810,18 @@ class MathPractice(OVOSSkill):
         variable-shape expression rather than a fixed (operation, a,
         b) triple - see _render_expression()."""
         expression = self._render_expression(parts)
+        self._show_question(parts)
         response_text = self._ask(dialog="quiz_question_expression", data={"expression": expression})
         if response_text is None:
             self.speak_dialog("quiz_no_answer")
             return False
         user_value = _read_answer(response_text, self.lang)
-        if user_value is not None and user_value == answer:
-            self.speak_dialog("quiz_correct")
+        ok = user_value is not None and user_value == answer
+        self._show_answer(parts, answer, ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
             return True
-        self.speak_dialog("quiz_incorrect", {"answer": answer})
+        self.speak_dialog("quiz_incorrect", {"answer": answer}, wait=True)
         return False
 
     def _grade_estimate_response(self, response_text, choices, correct_index):
@@ -800,18 +844,33 @@ class MathPractice(OVOSSkill):
         data = {"expression": expression}
         for letter, value in zip(ESTIMATE_LETTERS, choices):
             data[f"choice_{letter.lower()}"] = value
+        parts = [a, operation, b]
+        self.screen.question(self._estimate_picture(parts, choices))
         response_text = self._ask(dialog="quiz_question_estimate", data=data)
         if response_text is None:
             self.speak_dialog("quiz_no_answer")
             return False
-        if self._grade_estimate_response(response_text, choices, correct_index):
-            self.speak_dialog("quiz_correct")
+        picked = self._picked_estimate(response_text, choices)
+        ok = self._grade_estimate_response(response_text, choices, correct_index)
+        self.screen.answered(self._estimate_picture(parts, choices, picked, correct_index), ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
             return True
         self.speak_dialog("estimate_incorrect", {
             "letter": ESTIMATE_LETTERS[correct_index],
             "value": choices[correct_index],
-        })
+        }, wait=True)
         return False
+
+    def _picked_estimate(self, response_text, choices):
+        """Which of the choices was picked (by letter or by number), or None."""
+        for i, letter in enumerate(ESTIMATE_LETTERS):
+            if self.voc_match(response_text, f"choice_{letter.lower()}"):
+                return i
+        user_value = _read_answer(response_text, self.lang)
+        if user_value is not None and user_value in choices:
+            return choices.index(user_value)
+        return None
 
     def _ask_and_grade_decimal(self, operation, a, b, answer):
         """Same grading contract as _ask_and_grade(), but compares
@@ -821,15 +880,18 @@ class MathPractice(OVOSSkill):
         Reuses the SAME quiz_question_<op>.dialog files as the
         integer version - they're already number-agnostic {a}/{b}
         templates, no decimal-specific dialog needed."""
+        self._show_question([a, operation, b])
         response_text = self._ask(dialog=f"quiz_question_{operation}", data={"a": a, "b": b})
         if response_text is None:
             self.speak_dialog("quiz_no_answer")
             return False
         user_value = _read_answer(response_text, self.lang)
-        if user_value is not None and abs(user_value - answer) < DECIMAL_GRADING_EPSILON:
-            self.speak_dialog("quiz_correct")
+        ok = user_value is not None and abs(user_value - answer) < DECIMAL_GRADING_EPSILON
+        self._show_answer([a, operation, b], answer, ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
             return True
-        self.speak_dialog("quiz_incorrect", {"answer": answer})
+        self.speak_dialog("quiz_incorrect", {"answer": answer}, wait=True)
         return False
 
     # ------------------------------------------------------------------
@@ -849,7 +911,8 @@ class MathPractice(OVOSSkill):
             self.speak_dialog("count_too_high", {"max": COUNT_MAX})
             return
         numbers = ", ".join(str(i) for i in range(1, n + 1))
-        self.speak_dialog("counting", {"numbers": numbers})
+        self._start_screen().show(board.hundred(n), dots=False)
+        self.speak_dialog("counting", {"numbers": numbers}, wait=True)
 
     # ------------------------------------------------------------------
     # Table recitation
@@ -878,7 +941,8 @@ class MathPractice(OVOSSkill):
             self._speak_number_not_understood()
             return
         n = int(n)
-        self.speak(self._render_table_recitation(n))
+        self._start_screen().show(board.table(n, lang=self.lang), dots=False)
+        self.speak(self._render_table_recitation(n), wait=True)
 
     # ------------------------------------------------------------------
     # Quiz
@@ -895,24 +959,28 @@ class MathPractice(OVOSSkill):
         (including no-response). Shared by _run_quiz() (fresh random
         problems) and _run_quiz_from_facts() (a fixed, previously-
         taught set) so both go through identical grading logic."""
+        self._show_question([a, operation, b])
         response_text = self._ask_question(operation, a, b)
         if response_text is None:
             self.speak_dialog("quiz_no_answer")
             return False
         user_value = _read_answer(response_text, self.lang)
-        if user_value is not None and user_value == answer:
-            self.speak_dialog("quiz_correct")
+        ok = user_value is not None and user_value == answer
+        self._show_answer([a, operation, b], answer, ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
             return True
-        self.speak_dialog("quiz_incorrect", {"answer": answer})
+        self.speak_dialog("quiz_incorrect", {"answer": answer}, wait=True)
         return False
 
     def _run_quiz(self, operation, table=None, difficulty="medium"):
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             a, b, answer = generate_problem(operation, table, difficulty)
             if self._ask_and_grade(operation, a, b, answer):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
     def _run_quiz_from_facts(self, facts, operation="multiply"):
         """Quizzes on a FIXED set of previously-taught facts, rather
@@ -922,15 +990,17 @@ class MathPractice(OVOSSkill):
         _run_quiz() via _ask_and_grade()."""
         correct_count = 0
         total = len(facts)
+        self._start_screen(total)
         for a, b, answer in facts:
             if self._ask_and_grade(operation, a, b, answer):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": total})
+        self._finish(correct_count, total)
 
     def _run_chain_quiz(self, operation):
         """'quiz me on chained addition' etc (issue #3) - see
         generate_chain_problem() for how the operand list is
         constructed safely."""
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             operands, answer = generate_chain_problem(operation)
@@ -940,40 +1010,43 @@ class MathPractice(OVOSSkill):
                 parts.append(operand)
             if self._ask_and_grade_expression(parts, answer):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
     def _run_mixed_quiz(self):
         """'quiz me on mixed operators' (issue #4) - one +/- operator
         and one x/÷ operator per question, real order-of-operations
         precedence. See generate_mixed_problem() for construction."""
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             a, op1, b, op2, c, answer = generate_mixed_problem()
             if self._ask_and_grade_expression([a, op1, b, op2, c], answer):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
     def _run_estimate_quiz(self):
         """'quiz me on estimation' (issue #8) - multiple choice, not a
         computed spoken number. See generate_estimate_problem()."""
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             a, operation, b, answer, choices, correct_index = generate_estimate_problem()
             if self._ask_and_grade_estimate(a, operation, b, choices, correct_index):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
     def _run_decimal_quiz(self, operation):
         """'quiz me on decimal addition' etc (issue #5, decimals
         half). See generate_decimal_problem() for why every question
         here is exact by construction rather than needing a genuine
         tolerance band."""
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             a, b, answer = generate_decimal_problem(operation)
             if self._ask_and_grade_decimal(operation, a, b, answer):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
     @intent_handler("quiz_table.intent")
     @stoppable
@@ -1104,6 +1177,7 @@ class MathPractice(OVOSSkill):
         self._taught_operation = operation
         generator = FACT_TABLE_GENERATORS[operation]
         rows = generator(n)
+        self._start_screen()
         # multiply keeps using table_row.dialog (its original field
         # names {i,n,product}) for backward compatibility with
         # recite_table, which also depends on that exact dialog -
@@ -1122,6 +1196,7 @@ class MathPractice(OVOSSkill):
                     f"teach_row_{operation}", {"a": a, "b": b, "answer": answer})[0]
                 fact = (a, b, answer)
 
+            self.screen.show(self._teach_picture(operation, fact, idx + 1, len(rows), n), dots=False)
             self.speak(rendered, wait=True)
             self._taught_facts.append(fact)
 
@@ -1131,7 +1206,17 @@ class MathPractice(OVOSSkill):
             if response and self.voc_match(response, "repeat"):
                 self.speak(rendered, wait=True)
 
-        self.speak_dialog("teaching_finished", {"count": len(self._taught_facts)})
+        self.speak_dialog("teaching_finished", {"count": len(self._taught_facts)}, wait=True)
+
+    def _teach_picture(self, operation, fact, number, total, n):
+        """A taught fact: the table so far with this row lit for the times
+        table; for the others the fact in big numbers with dots to count."""
+        if operation == "multiply" and total <= 12:
+            return board.table(n, upto=total, lit=number, lang=self.lang)
+        a, b, answer = fact
+        body = board.problem([a, operation, b], self.lang, answer, True, y=150)
+        body += board.dots(operation, a, b, top=210, bottom=390)
+        return body + board.text(16, 30, f"{number}/{total}", 20, "#888", "start")
 
     @intent_handler("teach_me.intent")
     @stoppable

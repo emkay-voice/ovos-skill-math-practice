@@ -254,7 +254,7 @@ def test_quiz_estimate_wrong_letter_speaks_estimate_incorrect_with_correct_choic
         skill.handle_quiz_estimate(_msg())
     incorrect_calls = [c for c in skill.speak_dialog.call_args_list if c[0][0] == "estimate_incorrect"]
     assert len(incorrect_calls) == 5
-    assert incorrect_calls[0] == (("estimate_incorrect", {"letter": "B", "value": 1925000}), {})
+    assert incorrect_calls[0] == (("estimate_incorrect", {"letter": "B", "value": 1925000}), {"wait": True})
 
 
 

@@ -12,6 +12,7 @@ the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
 [![Build](https://github.com/emkay-voice/ovos-skill-math-practice/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-math-practice/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-math-practice.svg)](https://pypi.org/project/ovos-skill-math-practice/)
 
+- [On a screen](#on-a-screen)
 - [Four modes](#four-modes-deliberately-not-one-do-math-intent)
 - [Difficulty](#difficulty)
 - [Chained and mixed-operator problems](#chained-and-mixed-operator-problems)
@@ -23,6 +24,25 @@ the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
 - [Problem generation defaults](#problem-generation-defaults)
 - [Install](#install)
 - [Development](#development)
+
+## On a screen
+
+On a device with a screen - Emkay, a Mark II, any OVOS with a GUI - the
+quiz is written on a board as it is asked: the problem in big numbers
+(`7 × 8 = ?`), then the answer (green when you had it right), with dots to
+count for small numbers - a grid for 4 × 6, two groups for 7 + 5, the ones
+taken away crossed out for 13 − 5. A dot per question turns green or red,
+and the score comes at the end. The estimation quiz shows its three choices,
+so you don't have to remember them while you think; reciting a times table
+shows the table, teaching lights it row by row, and counting fills a
+hundred square. Without a screen it is the same quiz by voice.
+
+<p align="center"><img src="docs/screens.svg" width="900" alt="Six screens: 7 × 8 = ?; 4 × 6 = 24 with a grid of 24 dots; 13 − 5 = 8 with five dots crossed out; an estimation question with three choices, the right one green and the wrong pick red; the seven times table with 4 × 7 = 28 lit; a hundred square with 37 squares lit."></p>
+
+Only numbers and the signs + − × ÷ % are drawn, written the language's way
+(7,5 in Danish), so the board reads the same in every language. The
+pictures are made by the skill (`board.py`, `screen.py`) - turn them off
+with the `show_pictures` setting.
 
 ## Four modes, deliberately not one "do math" intent
 
@@ -102,10 +122,10 @@ choices are built from specific, plausible estimation mistakes (a
 decimal-place slip; recomputing with one factor rounded to a nearby
 "nice" number), not random noise - see
 [issue #8](https://github.com/emkay-voice/ovos-skill-math-practice/issues/8)
-and `generate_estimate_problem()` in `__init__.py`. Whether three
-choices is the right number for a voice-only interaction (vs. glancing
-at a screen) is flagged as an open question in the issue itself -
-worth testing on a live instance.
+and `generate_estimate_problem()` in `__init__.py`. On a device with a
+screen the three choices are shown as well, so they don't have to be
+held in memory; whether three is the right number by voice alone is
+still worth testing on a live instance.
 
 ## Decimal arithmetic
 
