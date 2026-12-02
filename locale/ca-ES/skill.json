@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Pràctica de matemàtiques",
+  "description": "Pràctica de matemàtiques per a nens - comptar, recitar les taules i qüestionaris de suma, resta, multiplicació, divisió i percentatges, amb una pissarra a la pantalla. Totalment fora de línia.",
+  "examples": [
+    "compta fins a deu",
+    "digues la taula del 5",
+    "fes-me un qüestionari de la taula del 3",
+    "fes-me un qüestionari de percentatges",
+    "fes-me un qüestionari de mates"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

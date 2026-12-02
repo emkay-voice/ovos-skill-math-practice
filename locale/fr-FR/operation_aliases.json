@@ -1,0 +1,15 @@
+{
+  "_notes": [
+    "operation_aliases.json: see the en-US file. Machine-assisted, corrections welcome."
+  ],
+  "addition": "add",
+  "additions": "add",
+  "soustraction": "subtract",
+  "soustractions": "subtract",
+  "multiplication": "multiply",
+  "multiplications": "multiply",
+  "division": "divide",
+  "divisions": "divide",
+  "pourcentage": "percent",
+  "pourcentages": "percent"
+}

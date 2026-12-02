@@ -4,7 +4,9 @@ Math practice for kids (and anyone else) - counting, times table
 recitation, and interactive arithmetic quizzes across all four basic
 operations plus percentages, difficulty levels, chained and
 mixed-operator problems, an estimation mode, and one-decimal-place
-arithmetic. Fully offline.
+arithmetic. Fully offline, in all of Emkay's languages: English, Danish,
+German, Spanish, French, Italian, Dutch, Portuguese (Brazil and Portugal),
+Catalan, Galician and Basque.
 
 It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
 the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).

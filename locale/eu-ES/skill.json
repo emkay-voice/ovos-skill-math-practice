@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Matematika praktikatu",
+  "description": "Matematika praktikatu haurrentzat - zenbatu, biderketa taulak errezitatu eta batuketa, kenketa, biderketa, zatiketa eta ehunekoen galdetegiak, arbel bat pantailan. Konexiorik gabe.",
+  "examples": [
+    "zenbatu hamar arte",
+    "esan 5aren biderketa taula",
+    "egin matematika galdetegi bat",
+    "egin estimazio galdetegi bat"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

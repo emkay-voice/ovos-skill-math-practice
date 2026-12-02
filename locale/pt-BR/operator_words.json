@@ -1,0 +1,9 @@
+{
+  "_notes": [
+    "operator_words.json: see the en-US file. Machine-assisted, corrections welcome."
+  ],
+  "add": "mais",
+  "subtract": "menos",
+  "multiply": "vezes",
+  "divide": "dividido por"
+}

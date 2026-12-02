@@ -1,0 +1,11 @@
+{
+  "_notes": [
+    "spoken difficulty -> difficulty key; also the word list in quiz_operation_difficulty.intent (tools/translations.py writes both)."
+  ],
+  "erraza": "easy",
+  "errazak": "easy",
+  "ertaina": "medium",
+  "ertainak": "medium",
+  "zaila": "hard",
+  "zailak": "hard"
+}

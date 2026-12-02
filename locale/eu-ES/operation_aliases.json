@@ -1,0 +1,15 @@
+{
+  "_notes": [
+    "operation_aliases.json: see the en-US file. Machine-assisted, corrections welcome."
+  ],
+  "batuketa": "add",
+  "batuketak": "add",
+  "kenketa": "subtract",
+  "kenketak": "subtract",
+  "biderketa": "multiply",
+  "biderketak": "multiply",
+  "zatiketa": "divide",
+  "zatiketak": "divide",
+  "ehunekoa": "percent",
+  "ehunekoak": "percent"
+}

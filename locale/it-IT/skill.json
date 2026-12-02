@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Esercizi di matematica",
+  "description": "Esercizi di matematica per bambini - contare, recitare le tabelline e quiz di addizione, sottrazione, moltiplicazione, divisione e percentuali, con una lavagna sullo schermo. Completamente offline.",
+  "examples": [
+    "conta fino a dieci",
+    "di' la tabellina del 5",
+    "fammi un quiz sulla tabellina del 3",
+    "fammi un quiz di percentuali",
+    "fammi un quiz di stima",
+    "fammi un quiz di matematica"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

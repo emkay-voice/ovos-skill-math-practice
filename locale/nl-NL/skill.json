@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Rekenen oefenen",
+  "description": "Rekenen oefenen voor kinderen - tellen, tafels opzeggen en quizzen met optellen, aftrekken, vermenigvuldigen, delen en procenten, met een schoolbord op het scherm. Volledig offline.",
+  "examples": [
+    "tel tot tien",
+    "zeg de tafel van 5",
+    "overhoor me met de tafel van 3",
+    "overhoor me met procenten",
+    "overhoor me met schatten",
+    "geef me een rekenquiz"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

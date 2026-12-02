@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Práctica de matemáticas",
+  "description": "Práctica de matemáticas para niños - contar, recitar las tablas y quizzes de suma, resta, multiplicación, división y porcentajes, con una pizarra en la pantalla. Totalmente sin conexión.",
+  "examples": [
+    "cuenta hasta diez",
+    "di la tabla del 5",
+    "pregúntame la tabla del 3",
+    "pregúntame porcentajes",
+    "pregúntame sobre estimación",
+    "hazme un quiz de matemáticas"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Mathe üben",
+  "description": "Mathe üben für Kinder - zählen, das Einmaleins aufsagen und Quizze zu Addition, Subtraktion, Multiplikation, Division und Prozent, mit einer Tafel auf dem Bildschirm. Vollständig offline.",
+  "examples": [
+    "zähl bis zehn",
+    "sag das 5er einmaleins",
+    "quiz mich zum 3er einmaleins",
+    "quiz mich zu prozent",
+    "quiz mich zum schätzen",
+    "gib mir ein mathe quiz"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

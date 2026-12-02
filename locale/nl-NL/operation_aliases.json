@@ -1,0 +1,17 @@
+{
+  "_notes": [
+    "operation_aliases.json: see the en-US file. Machine-assisted, corrections welcome."
+  ],
+  "optellen": "add",
+  "optelsommen": "add",
+  "plus": "add",
+  "aftrekken": "subtract",
+  "aftreksommen": "subtract",
+  "min": "subtract",
+  "vermenigvuldigen": "multiply",
+  "keersommen": "multiply",
+  "delen": "divide",
+  "deelsommen": "divide",
+  "procent": "percent",
+  "procenten": "percent"
+}

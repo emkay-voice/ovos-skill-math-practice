@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Entraînement aux maths",
+  "description": "Entraînement aux maths pour les enfants - compter, réciter les tables et des quiz d'addition, de soustraction, de multiplication, de division et de pourcentages, avec un tableau à l'écran. Entièrement hors ligne.",
+  "examples": [
+    "compte jusqu'à dix",
+    "dis la table de 5",
+    "interroge-moi sur la table de 3",
+    "interroge-moi sur les pourcentages",
+    "interroge-moi sur l'estimation",
+    "fais-moi un quiz de maths"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

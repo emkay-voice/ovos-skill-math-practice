@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Prática de matemática",
+  "description": "Prática de matemática para crianças - contar, dizer a tabuada e quizzes de adição, subtração, multiplicação, divisão e percentagens, com um quadro no ecrã. Totalmente offline.",
+  "examples": [
+    "conta até dez",
+    "diz a tabuada do 5",
+    "faz-me um quiz da tabuada do 3",
+    "faz-me um quiz de percentagens",
+    "faz-me um quiz de estimativa",
+    "faz-me um quiz de matemática"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}

@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Práctica de matemáticas",
+  "description": "Práctica de matemáticas para nenos - contar, recitar as táboas e cuestionarios de suma, resta, multiplicación, división e porcentaxes, cun encerado na pantalla. Totalmente sen conexión.",
+  "examples": [
+    "conta ata dez",
+    "di a táboa do 5",
+    "faime un cuestionario da táboa do 3",
+    "faime un cuestionario de porcentaxes",
+    "faime un cuestionario de matemáticas"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}
