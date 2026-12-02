@@ -10,7 +10,7 @@ Four modes, deliberately kept separate rather than folded into one
    division don't have a traditional "table" concept the same way.
 3. **Teach-then-practice** - teach a fact table row by row, then quiz
    on exactly what was taught (see README "Teach-then-practice" and
-   [issue #1](https://github.com/andlo/ovos-skill-math-practice/issues/1)).
+   [issue #1](https://github.com/emkay-voice/ovos-skill-math-practice/issues/1)).
 4. **Quiz** - the interactive core: `OVOSSkill.get_response()` for a
    sequential, blocking conversation rather than a background thread
    (unlike `ovos-skill-metronome`/`rhythm-box`/`white-noise`) - a
@@ -45,11 +45,10 @@ an oversight in any one of them.
 
 ## Setup
 ```bash
-git clone https://github.com/andlo/ovos-skill-math-practice.git
+git clone https://github.com/emkay-voice/ovos-skill-math-practice.git
 cd ovos-skill-math-practice
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e .
-pip install -r requirements-test.txt
+pip install -e ".[test]"
 ```
 
 ## Running tests
@@ -189,27 +188,22 @@ ask first whether the problem can instead be constructed exact - it
 usually can, and exact grading is simpler and less surprising to a
 user than "correct-ish."
 
-## Versioning
+## Versioning and releasing
 
-`version.py` follows `VERSION_MAJOR.VERSION_MINOR.VERSION_BUILD[aVERSION_ALPHA]`.
+The version is `version` in `pyproject.toml` (PEP 440: `0.1.0a1`, `0.1.0`).
+Pushing a tag `vX.Y.Z` that matches it runs the tests, builds the wheel,
+publishes it to PyPI (trusted publishing) and makes a GitHub release with the
+commits since the previous tag - see `.github/workflows/publish.yml`.
 
-## Releasing
-
-Releases are tag-triggered (`v*`):
 ```bash
-git add version.py
-git commit -m "chore: bump version to 0.0.X"
-git tag vX.Y.Z
+git commit -am "0.1.0a2"
+git tag v0.1.0a2
 git push && git push --tags
 ```
-Triggers `.github/workflows/test.yml` then `.github/workflows/publish.yml`
-(PyPI via trusted publishing - see `ovos-skill-convert`'s
-DEVELOPMENT.md for the one-time PyPI setup needed before the first
-tagged release).
 
 ## Style / conventions
 
-- License: GPL-3.0-or-later (matches the other `andlo` skill repos).
+- License: Apache-2.0.
 - `locale/<lang-code>/` layout, `skill.json` inside each locale folder.
 - Alias JSON in locale (`operation_aliases.json`) - same JSON-in-locale
   convention as the rest of this project family.

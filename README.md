@@ -6,7 +6,10 @@ operations plus percentages, difficulty levels, chained and
 mixed-operator problems, an estimation mode, and one-decimal-place
 arithmetic. Fully offline.
 
-[![Tests](https://github.com/andlo/ovos-skill-math-practice/actions/workflows/test.yml/badge.svg)](https://github.com/andlo/ovos-skill-math-practice/actions/workflows/test.yml)
+It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
+the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
+
+[![Build](https://github.com/emkay-voice/ovos-skill-math-practice/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-math-practice/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-math-practice.svg)](https://pypi.org/project/ovos-skill-math-practice/)
 
 - [Four modes](#four-modes-deliberately-not-one-do-math-intent)
@@ -50,7 +53,7 @@ across every operation this skill knows (currently the classic four
 plus percentages) - a separate, broader pool so new operations don't
 retroactively change what the classic phrase means. See the
 `ALL_OPERATIONS` / `OPERATIONS` module comment in `__init__.py` and
-[issue #7](https://github.com/andlo/ovos-skill-math-practice/issues/7)
+[issue #7](https://github.com/emkay-voice/ovos-skill-math-practice/issues/7)
 for the reasoning.
 
 ## Difficulty
@@ -58,7 +61,7 @@ for the reasoning.
 `"quiz me on hard addition"` / `"quiz mig i svær division"` selects
 one of `easy` / `medium` / `hard` for that quiz round only - there's
 no persisted skill-wide default (see
-[issue #2](https://github.com/andlo/ovos-skill-math-practice/issues/2)).
+[issue #2](https://github.com/emkay-voice/ovos-skill-math-practice/issues/2)).
 `"quiz me on addition"` with no difficulty word still works exactly
 as before - it runs at `medium`, which reproduces the original ranges
 every operation always used. See `DIFFICULTY_RANGES` in `__init__.py`
@@ -73,13 +76,13 @@ asks a 3-operand, same-operator question ("what is 7 minus 2 minus
 1") instead of the usual two-operand one. Subtraction and division
 chains are built so every INTERMEDIATE step stays valid (non-negative
 / evenly divides), not just the final result - see
-[issue #3](https://github.com/andlo/ovos-skill-math-practice/issues/3).
+[issue #3](https://github.com/emkay-voice/ovos-skill-math-practice/issues/3).
 
 `"quiz me on mixed operators"` / `"quiz mig i blandede regnearter"`
 asks a 3-operand question with one +/- operator and one x/÷ operator,
 testing real order-of-operations precedence ("what is 4 plus 3 times
 2" = 10, not 14) - see
-[issue #4](https://github.com/andlo/ovos-skill-math-practice/issues/4),
+[issue #4](https://github.com/emkay-voice/ovos-skill-math-practice/issues/4),
 including its open question about whether a spoken question conveys
 precedence as unambiguously as a written one does; worth verifying on
 a live instance rather than assuming.
@@ -98,7 +101,7 @@ answer with either the letter or the number itself. The two wrong
 choices are built from specific, plausible estimation mistakes (a
 decimal-place slip; recomputing with one factor rounded to a nearby
 "nice" number), not random noise - see
-[issue #8](https://github.com/andlo/ovos-skill-math-practice/issues/8)
+[issue #8](https://github.com/emkay-voice/ovos-skill-math-practice/issues/8)
 and `generate_estimate_problem()` in `__init__.py`. Whether three
 choices is the right number for a voice-only interaction (vs. glancing
 at a screen) is flagged as an open question in the issue itself -
@@ -113,7 +116,7 @@ the integer version. Every decimal problem is constructed to be
 EXACT (integer-tenths arithmetic internally, converted to a float
 only once) rather than needing a genuine estimation-tolerance band -
 see
-[issue #5](https://github.com/andlo/ovos-skill-math-practice/issues/5)
+[issue #5](https://github.com/emkay-voice/ovos-skill-math-practice/issues/5)
 and `generate_decimal_problem()` in `__init__.py`. This sidesteps the
 tolerance-band question for THIS skill (every operation here can be
 constructed exact); it does not answer it for genuinely irrational
@@ -163,7 +166,7 @@ a live instance.
 ## Teach-then-practice
 
 The reference implementation of the pattern shared across the whole
-`*-practice` family (see [issue #1](https://github.com/andlo/ovos-skill-math-practice/issues/1)
+`*-practice` family (see [issue #1](https://github.com/emkay-voice/ovos-skill-math-practice/issues/1)
 for the original design discussion, since resolved and extended to
 all four operations). `"teach me the 5 times table"` speaks each row
 in turn, waits for either "repeat" (says the same row again) or
@@ -217,7 +220,7 @@ unparseable answer counts as incorrect rather than crashing the quiz.
   numbers freely and rounding. No tolerance/rounding needed - same
   "construct it exact" approach decimal arithmetic uses too (see
   "Decimal arithmetic" above); fractions are the one remaining piece
-  of [issue #5](https://github.com/andlo/ovos-skill-math-practice/issues/5)
+  of [issue #5](https://github.com/emkay-voice/ovos-skill-math-practice/issues/5)
   that may genuinely need a tolerance band.
 - All of the above are the `medium` difficulty ranges - see
   "Difficulty" above for `easy`/`hard`.
@@ -236,3 +239,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Tags
 #math #education #times-tables #quiz #kids
+
+## Licence
+
+Apache-2.0

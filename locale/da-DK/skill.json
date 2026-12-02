@@ -1,10 +1,10 @@
 {
-  "skill_id": "ovos-skill-math-practice.andlo",
-  "source": "https://github.com/andlo/ovos-skill-math-practice",
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
   "package_name": "ovos-skill-math-practice",
   "pip_spec": "ovos-skill-math-practice",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
   "name": "Regnetræning",
   "description": "Regnetræning til børn - tælle, tabel-recitation, og interaktive quizzer i plus, minus, gange, division og procent. Fuldstændig offline.",
   "examples": [
@@ -23,7 +23,8 @@
     "undervisning",
     "tabeller",
     "quiz",
-    "børn"
+    "børn",
+    "emkay"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-math-practice/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
 }
