@@ -262,6 +262,6 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 ## Tags
 #math #education #times-tables #quiz #kids
 
-## Licence
+## License
 
-Apache-2.0
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
