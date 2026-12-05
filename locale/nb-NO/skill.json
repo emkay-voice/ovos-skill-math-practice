@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Matteøving",
+  "description": "Matteøving for barn - telle, si gangetabeller og quizer om addisjon, subtraksjon, multiplikasjon, divisjon og prosent, med en tavle på skjermen. Helt offline.",
+  "examples": [
+    "tell til ti",
+    "si 5 gangen",
+    "quiz meg i 3 gangen",
+    "quiz meg i prosent",
+    "quiz meg i overslag",
+    "gi meg en mattequiz"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}
