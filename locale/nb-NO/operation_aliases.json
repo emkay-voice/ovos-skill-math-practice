@@ -1,0 +1,15 @@
+{
+  "_notes": [
+    "operation_aliases.json: see the en-US file. Machine-assisted, corrections welcome."
+  ],
+  "addisjon": "add",
+  "pluss": "add",
+  "subtraksjon": "subtract",
+  "minus": "subtract",
+  "multiplikasjon": "multiply",
+  "ganger": "multiply",
+  "divisjon": "divide",
+  "delt": "divide",
+  "prosent": "percent",
+  "prosentregning": "percent"
+}

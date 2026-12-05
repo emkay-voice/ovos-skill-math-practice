@@ -1,0 +1,27 @@
+{"utterance": "räkna till 7", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "count_to", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på kedjad addition", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_chain", "machine_generated": true, "needs_manual": true}
+{"utterance": "testa mig på kedjad addition", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_chain", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på addition med decimaltal", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_decimal", "machine_generated": true, "needs_manual": true}
+{"utterance": "testa mig på addition med decimaltal", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_decimal", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på överslagsräkning", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate", "machine_generated": true, "needs_manual": true}
+{"utterance": "testa mig på överslagsräkning", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på allt", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full", "machine_generated": true, "needs_manual": true}
+{"utterance": "ge mig en stor mattefrågesport", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full", "machine_generated": true, "needs_manual": true}
+{"utterance": "ge mig en mattefrågesport", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig i matte", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på blandade räknesätt", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed", "machine_generated": true, "needs_manual": true}
+{"utterance": "testa mig på blandade räknesätt", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på addition", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation", "machine_generated": true, "needs_manual": true}
+{"utterance": "testa mig på addition", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på lätt addition", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation_difficulty", "machine_generated": true, "needs_manual": true}
+{"utterance": "testa mig på lätt addition", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation_difficulty", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på 7 tabellen", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "testa mig på 7 tabellen", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på det du lärde mig", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på det jag just lärde mig", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "säg 7 tabellen", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "räkna upp 7 tabellen", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig 7 tabellen", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig multiplikationstabellen för 7", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig addition med 7", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me_operation", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig addition talen med 7", "lang": "sv-SE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me_operation", "machine_generated": true, "needs_manual": true}

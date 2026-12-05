@@ -1,0 +1,27 @@
+{"utterance": "tell til 7", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "count_to", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i kjedet addisjon", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_chain", "machine_generated": true, "needs_manual": true}
+{"utterance": "test meg i kjedet addisjon", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_chain", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i addisjon med desimaltall", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_decimal", "machine_generated": true, "needs_manual": true}
+{"utterance": "test meg i addisjon med desimaltall", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_decimal", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i overslag", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate", "machine_generated": true, "needs_manual": true}
+{"utterance": "test meg i overslag", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i alt", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full", "machine_generated": true, "needs_manual": true}
+{"utterance": "gi meg en stor mattequiz", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full", "machine_generated": true, "needs_manual": true}
+{"utterance": "gi meg en mattequiz", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i matte", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i blandede regnearter", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed", "machine_generated": true, "needs_manual": true}
+{"utterance": "test meg i blandede regnearter", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i addisjon", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation", "machine_generated": true, "needs_manual": true}
+{"utterance": "test meg i addisjon", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i lett addisjon", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation_difficulty", "machine_generated": true, "needs_manual": true}
+{"utterance": "test meg i lett addisjon", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation_difficulty", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i 7 gangen", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "test meg i 7 gangen", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i det du lærte meg", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i det jeg nettopp lærte", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "si 7 gangen", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "ram opp 7 gangen", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg 7 gangen", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg gangetabellen for 7", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg addisjon med 7", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me_operation", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg addisjon stykkene med 7", "lang": "nb-NO", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "teach_me_operation", "machine_generated": true, "needs_manual": true}

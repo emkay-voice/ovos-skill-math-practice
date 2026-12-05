@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-math-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-math-practice",
+  "package_name": "ovos-skill-math-practice",
+  "pip_spec": "ovos-skill-math-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Matteövning",
+  "description": "Matteövning för barn - räkna, säga multiplikationstabeller och frågesporter om addition, subtraktion, multiplikation, division och procent, med en tavla på skärmen. Helt offline.",
+  "examples": [
+    "räkna till tio",
+    "säg 5 tabellen",
+    "förhör mig på 3 tabellen",
+    "förhör mig på procent",
+    "förhör mig på överslagsräkning",
+    "ge mig en mattefrågesport"
+  ],
+  "tags": [
+    "math",
+    "education",
+    "times tables",
+    "quiz",
+    "kids",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png"
+}
