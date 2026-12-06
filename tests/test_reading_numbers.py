@@ -79,7 +79,7 @@ def test_danish_quiz_accepts_split_answer(skill, monkeypatch):
     from mathpractice_skill import MathPractice
     monkeypatch.setattr(MathPractice, "lang", "da-dk", raising=False)
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="fire og tyve")
+    skill.listen_for_answer = MagicMock(return_value="fire og tyve")
     with patch("mathpractice_skill.generate_problem", return_value=(6, 4, 24)):
         skill.handle_quiz_table(_msg(number="seks"))
     final_call = skill.speak_dialog.call_args_list[-1]

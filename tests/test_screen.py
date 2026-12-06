@@ -62,7 +62,7 @@ def test_numbers_are_written_the_language_s_way():
 
 
 def test_quiz_shows_the_problem_then_the_answer_and_the_score(skill, gui):
-    skill.get_response = MagicMock(return_value="56")
+    skill.listen_for_answer = MagicMock(return_value="56")
     with patch("mathpractice_skill.generate_problem", return_value=(7, 8, 56)):
         skill.handle_quiz_operation(_msg(operation="multiplication"))
     shown = pictures(gui)
@@ -74,7 +74,7 @@ def test_quiz_shows_the_problem_then_the_answer_and_the_score(skill, gui):
 
 
 def test_estimate_shows_the_three_choices(skill, gui):
-    skill.get_response = MagicMock(return_value="A")
+    skill.listen_for_answer = MagicMock(return_value="A")
     skill.voc_match = MagicMock(side_effect=lambda utt, voc: voc == "choice_a")
     problem = (487, "multiply", 3953, 1925111, [1925111, 192511, 2000000], 0)
     with patch("mathpractice_skill.generate_estimate_problem", return_value=problem):
@@ -96,7 +96,7 @@ def test_reciting_shows_the_table(skill, gui):
 
 
 def test_teaching_lights_each_row(skill, gui):
-    skill.get_response = MagicMock(return_value="next")
+    skill.listen_for_answer = MagicMock(return_value="next")
     skill.voc_match = MagicMock(return_value=False)
     skill.handle_teach_me(_msg(number="7"))
     assert len(pictures(gui)) == 10
@@ -118,7 +118,7 @@ def test_nothing_is_shown_with_pictures_turned_off(skill, monkeypatch):
     monkeypatch.setattr(type(skill), "gui", gui, raising=False)
     monkeypatch.setattr(type(skill), "settings", {"show_pictures": False}, raising=False)
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="1")
+    skill.listen_for_answer = MagicMock(return_value="1")
     skill.handle_quiz_general(_msg())
     gui.show_page.assert_not_called()
-    assert skill.get_response.call_count == 5
+    assert skill.listen_for_answer.call_count == 5

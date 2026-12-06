@@ -13,7 +13,7 @@
 # limitations under the License.
 
 """Tests for the teach-then-practice pattern (README 'Shared pattern:
-teach-then-practice', tracked design issue #1). get_response() and
+teach-then-practice', tracked design issue #1). listen_for_answer() and
 voc_match() are mocked/patched so the teaching loop's flow and state
 tracking are tested deterministically."""
 from unittest.mock import MagicMock, patch
@@ -30,7 +30,7 @@ def _msg(**data):
 def test_teach_me_speaks_every_row_and_records_taught_facts(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")  # anything but "repeat"
+    skill.listen_for_answer = MagicMock(return_value="ok")  # anything but "repeat"
     skill.voc_match = MagicMock(return_value=False)
     fake_resources = MagicMock()
     fake_resources.load_dialog_file = MagicMock(
@@ -50,8 +50,8 @@ def test_teach_me_repeats_a_row_when_asked(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
     # say "repeat" on the very first prompt, "ok" on all others
-    skill.get_response = MagicMock(side_effect=["repeat"] + ["ok"] * 20)
-    skill.voc_match = MagicMock(side_effect=lambda utt, voc: utt == "repeat")
+    skill.listen_for_answer = MagicMock(side_effect=["repeat"] + ["ok"] * 20)
+    skill.voc_match = MagicMock(side_effect=lambda utt, voc: utt == "repeat" and voc == "repeat")
     fake_resources = MagicMock()
     fake_resources.load_dialog_file = MagicMock(
         side_effect=lambda name, data: [f"{data['i']} times {data['n']} is {data['product']}"])
@@ -66,12 +66,12 @@ def test_teach_me_repeats_a_row_when_asked(skill):
 
 def test_teach_me_no_prompt_after_last_row(skill):
     """The last row shouldn't wait for a 'repeat or continue' response
-    that nobody needs to give - confirms get_response() is called
+    that nobody needs to give - confirms listen_for_answer() is called
     exactly 9 times for a 10-row table (once between each pair of
     rows, not after the final one)."""
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")
+    skill.listen_for_answer = MagicMock(return_value="ok")
     skill.voc_match = MagicMock(return_value=False)
     fake_resources = MagicMock()
     fake_resources.load_dialog_file = MagicMock(
@@ -79,7 +79,7 @@ def test_teach_me_no_prompt_after_last_row(skill):
     with patch.object(type(skill), "resources", property(lambda self: fake_resources)):
         skill.handle_teach_me(_msg(number="7"))
 
-    assert skill.get_response.call_count == 9
+    assert skill.listen_for_answer.call_count == 9
 
 
 def test_teach_me_unparseable_number(skill):
@@ -100,7 +100,7 @@ def test_quiz_taught_quizzes_on_exactly_the_taught_facts(skill):
     skill.play_audio = MagicMock()
     skill.speak_dialog = MagicMock()
     skill._taught_facts = [(1, 5, 5), (2, 5, 10), (3, 5, 15)]
-    skill.get_response = MagicMock(return_value="wrong answer entirely")
+    skill.listen_for_answer = MagicMock(return_value="wrong answer entirely")
     skill.handle_quiz_taught(_msg())
     # graded against exactly the 3 taught facts, not NUM_QUIZ_QUESTIONS(5)
     final_call = skill.speak_dialog.call_args_list[-1]
@@ -110,7 +110,7 @@ def test_quiz_taught_quizzes_on_exactly_the_taught_facts(skill):
 def test_quiz_taught_all_correct(skill):
     skill.speak_dialog = MagicMock()
     skill._taught_facts = [(1, 5, 5), (2, 5, 10)]
-    skill.get_response = MagicMock(side_effect=["5", "10"])
+    skill.listen_for_answer = MagicMock(side_effect=["5", "10"])
     skill.handle_quiz_taught(_msg())
     final_call = skill.speak_dialog.call_args_list[-1]
     assert final_call == (("quiz_finished", {"correct": 2, "total": 2}), {})
@@ -119,9 +119,9 @@ def test_quiz_taught_all_correct(skill):
 def test_quiz_taught_uses_multiply_question_dialog(skill):
     skill.speak_dialog = MagicMock()
     skill._taught_facts = [(4, 6, 24)]
-    skill.get_response = MagicMock(return_value="24")
+    skill.listen_for_answer = MagicMock(return_value="24")
     skill.handle_quiz_taught(_msg())
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
     assert dialog_name == "quiz_question_multiply"
 
 
@@ -141,7 +141,7 @@ def _fake_resources_generic():
 def test_teach_me_operation_addition(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")
+    skill.listen_for_answer = MagicMock(return_value="ok")
     skill.voc_match = MagicMock(return_value=False)
     with patch.object(type(skill), "resources", property(lambda self: _fake_resources_generic())):
         skill.handle_teach_me_operation(_msg(operation="addition", number="5"))
@@ -155,7 +155,7 @@ def test_teach_me_operation_addition(skill):
 def test_teach_me_operation_subtraction(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")
+    skill.listen_for_answer = MagicMock(return_value="ok")
     skill.voc_match = MagicMock(return_value=False)
     with patch.object(type(skill), "resources", property(lambda self: _fake_resources_generic())):
         skill.handle_teach_me_operation(_msg(operation="subtraction", number="5"))
@@ -168,7 +168,7 @@ def test_teach_me_operation_subtraction(skill):
 def test_teach_me_operation_division(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")
+    skill.listen_for_answer = MagicMock(return_value="ok")
     skill.voc_match = MagicMock(return_value=False)
     with patch.object(type(skill), "resources", property(lambda self: _fake_resources_generic())):
         skill.handle_teach_me_operation(_msg(operation="division", number="5"))
@@ -202,7 +202,7 @@ def test_teach_me_times_table_still_defaults_operation_to_multiply(skill):
     the refactor that generalized teach mode to all four operations."""
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")
+    skill.listen_for_answer = MagicMock(return_value="ok")
     skill.voc_match = MagicMock(return_value=False)
     fake_resources = MagicMock()
     fake_resources.load_dialog_file = MagicMock(
@@ -218,9 +218,9 @@ def test_quiz_taught_uses_the_operation_that_was_actually_taught(skill):
     skill.speak_dialog = MagicMock()
     skill._taught_facts = [(6, 5, 1), (7, 5, 2)]
     skill._taught_operation = "subtract"
-    skill.get_response = MagicMock(side_effect=["1", "2"])
+    skill.listen_for_answer = MagicMock(side_effect=["1", "2"])
     skill.handle_quiz_taught(_msg())
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
     assert dialog_name == "quiz_question_subtract"
     final_call = skill.speak_dialog.call_args_list[-1]
     assert final_call == (("quiz_finished", {"correct": 2, "total": 2}), {})

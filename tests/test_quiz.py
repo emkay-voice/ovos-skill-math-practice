@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Tests for the interactive quiz flow - get_response() and
+"""Tests for the interactive quiz flow - listen_for_answer() and
 generate_problem() are both mocked/patched so the quiz's SCORING and
 FLOW logic is tested deterministically, independent of randomness or
 actual speech I/O."""
@@ -29,7 +29,7 @@ def _msg(**data):
 
 def test_quiz_table_all_correct_answers(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="42")
+    skill.listen_for_answer = MagicMock(return_value="42")
     with patch("mathpractice_skill.generate_problem", return_value=(6, 7, 42)):
         skill.handle_quiz_table(_msg(number="6"))
     # every question answered "42" and every generated answer is 42 -> all correct
@@ -41,7 +41,7 @@ def test_quiz_table_all_correct_answers(skill):
 
 def test_quiz_table_all_wrong_answers(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="0")
+    skill.listen_for_answer = MagicMock(return_value="0")
     with patch("mathpractice_skill.generate_problem", return_value=(6, 7, 42)):
         skill.handle_quiz_table(_msg(number="6"))
     final_call = skill.speak_dialog.call_args_list[-1]
@@ -51,37 +51,37 @@ def test_quiz_table_all_wrong_answers(skill):
 
 def test_quiz_question_uses_correct_dialog_name_per_operation(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_problem", return_value=(4, 6, 10)):
         skill._run_quiz("add")
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
     assert dialog_name == "quiz_question_add"
 
 
 def test_quiz_operation_unknown_operation_speaks_error(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock()
+    skill.listen_for_answer = MagicMock()
     message = _msg(operation="calculus")
     skill.handle_quiz_operation(message)
     skill.speak_dialog.assert_called_once_with(
         "operation_not_understood", {"operation": "calculus"})
-    skill.get_response.assert_not_called()
+    skill.listen_for_answer.assert_not_called()
 
 
 def test_quiz_operation_known_operation_runs_quiz(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_problem", return_value=(4, 6, 10)):
         skill.handle_quiz_operation(_msg(operation="addition"))
-    assert skill.get_response.call_count == 5
+    assert skill.listen_for_answer.call_count == 5
 
 
 def test_quiz_general_picks_a_random_operation_and_runs(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_problem", return_value=(4, 6, 10)):
         skill.handle_quiz_general(_msg())
-    assert skill.get_response.call_count == 5
+    assert skill.listen_for_answer.call_count == 5
 
 
 def test_quiz_operation_percent_uses_percent_question_dialog(skill):
@@ -89,10 +89,10 @@ def test_quiz_operation_percent_uses_percent_question_dialog(skill):
     straight through the existing generic quiz_operation.intent - no
     dedicated intent needed, same as any other operation alias."""
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="30")
+    skill.listen_for_answer = MagicMock(return_value="30")
     with patch("mathpractice_skill.generate_problem", return_value=(20, 150, 30)):
         skill.handle_quiz_operation(_msg(operation="percentage"))
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
     assert dialog_name == "quiz_question_percent"
 
 
@@ -104,10 +104,10 @@ def test_quiz_full_can_pick_percent(skill):
     test_all_operations_includes_percent_but_operations_does_not in
     test_problem_generation.py for the pool membership itself)."""
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="30")
+    skill.listen_for_answer = MagicMock(return_value="30")
     with patch("mathpractice_skill.generate_problem", return_value=(20, 150, 30)):
         skill.handle_quiz_full(_msg())
-    assert skill.get_response.call_count == 5
+    assert skill.listen_for_answer.call_count == 5
 
 
 def test_quiz_full_samples_from_all_operations_not_just_the_classic_four(skill):
@@ -115,7 +115,7 @@ def test_quiz_full_samples_from_all_operations_not_just_the_classic_four(skill):
     (which includes percent), not accidentally from OPERATIONS."""
     from mathpractice_skill import ALL_OPERATIONS
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_problem", return_value=(4, 6, 10)) as gen, \
             patch("mathpractice_skill.random.choice") as choice:
         choice.return_value = "percent"
@@ -126,7 +126,7 @@ def test_quiz_full_samples_from_all_operations_not_just_the_classic_four(skill):
 
 def test_quiz_operation_difficulty_passes_difficulty_through(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_problem", return_value=(4, 6, 10)) as gen:
         skill.handle_quiz_operation_difficulty(_msg(operation="addition", difficulty="hard"))
         gen.assert_called_with("add", None, "hard")
@@ -134,7 +134,7 @@ def test_quiz_operation_difficulty_passes_difficulty_through(skill):
 
 def test_quiz_operation_difficulty_defaults_to_medium_when_no_difficulty_given(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_problem", return_value=(4, 6, 10)) as gen:
         skill.handle_quiz_operation_difficulty(_msg(operation="addition"))
         gen.assert_called_with("add", None, "medium")
@@ -142,30 +142,30 @@ def test_quiz_operation_difficulty_defaults_to_medium_when_no_difficulty_given(s
 
 def test_quiz_operation_difficulty_unknown_difficulty_speaks_error(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock()
+    skill.listen_for_answer = MagicMock()
     skill.handle_quiz_operation_difficulty(_msg(operation="addition", difficulty="impossible"))
     skill.speak_dialog.assert_called_once_with(
         "difficulty_not_understood", {"difficulty": "impossible"})
-    skill.get_response.assert_not_called()
+    skill.listen_for_answer.assert_not_called()
 
 
 def test_quiz_operation_difficulty_unknown_operation_speaks_error(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock()
+    skill.listen_for_answer = MagicMock()
     skill.handle_quiz_operation_difficulty(_msg(operation="calculus", difficulty="hard"))
     skill.speak_dialog.assert_called_once_with(
         "operation_not_understood", {"operation": "calculus"})
-    skill.get_response.assert_not_called()
+    skill.listen_for_answer.assert_not_called()
 
 
 def test_quiz_chain_uses_expression_dialog_and_grades_final_answer(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="4")
+    skill.listen_for_answer = MagicMock(return_value="4")
     with patch("mathpractice_skill.generate_chain_problem", return_value=([7, 2, 1], 4)):
         skill.handle_quiz_chain(_msg(operation="subtraction"))
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
     assert dialog_name == "quiz_question_expression"
-    expression = skill.get_response.call_args_list[0][1]["data"]["expression"]
+    expression = skill.listen_for_answer.call_args_list[0][1]["data"]["expression"]
     assert expression == "7 minus 2 minus 1"
     correct_calls = [c for c in skill.speak_dialog.call_args_list if c[0][0] == "quiz_correct"]
     assert len(correct_calls) == 5  # NUM_QUIZ_QUESTIONS, answered correctly every time
@@ -173,29 +173,29 @@ def test_quiz_chain_uses_expression_dialog_and_grades_final_answer(skill):
 
 def test_quiz_chain_unknown_operation_speaks_error(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock()
+    skill.listen_for_answer = MagicMock()
     skill.handle_quiz_chain(_msg(operation="calculus"))
     skill.speak_dialog.assert_called_once_with(
         "operation_not_understood", {"operation": "calculus"})
-    skill.get_response.assert_not_called()
+    skill.listen_for_answer.assert_not_called()
 
 
 def test_quiz_chain_defaults_to_a_random_operation_when_none_given(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_chain_problem", return_value=([4, 3, 2], 9)):
         skill.handle_quiz_chain(_msg())
-    assert skill.get_response.call_count == 5
+    assert skill.listen_for_answer.call_count == 5
 
 
 def test_quiz_mixed_uses_expression_dialog_and_grades_final_answer(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="10")
+    skill.listen_for_answer = MagicMock(return_value="10")
     with patch("mathpractice_skill.generate_mixed_problem", return_value=(4, "add", 3, "multiply", 2, 10)):
         skill.handle_quiz_mixed(_msg())
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
     assert dialog_name == "quiz_question_expression"
-    expression = skill.get_response.call_args_list[0][1]["data"]["expression"]
+    expression = skill.listen_for_answer.call_args_list[0][1]["data"]["expression"]
     assert expression == "4 plus 3 times 2"
     correct_calls = [c for c in skill.speak_dialog.call_args_list if c[0][0] == "quiz_correct"]
     assert len(correct_calls) == 5
@@ -211,12 +211,12 @@ def _fixed_estimate_problem():
 
 def test_quiz_estimate_speaks_expression_and_all_three_lettered_choices(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="B")
+    skill.listen_for_answer = MagicMock(return_value="B")
     skill.voc_match = MagicMock(side_effect=lambda utt, voc: voc == "choice_b" and utt == "B")
     with patch("mathpractice_skill.generate_estimate_problem", return_value=_fixed_estimate_problem()):
         skill.handle_quiz_estimate(_msg())
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
-    data = skill.get_response.call_args_list[0][1]["data"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
+    data = skill.listen_for_answer.call_args_list[0][1]["data"]
     assert dialog_name == "quiz_question_estimate"
     assert data["expression"] == "350 times 5500"
     assert data["choice_a"] == 999999
@@ -226,7 +226,7 @@ def test_quiz_estimate_speaks_expression_and_all_three_lettered_choices(skill):
 
 def test_quiz_estimate_correct_letter_answer_is_graded_correct(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="B")
+    skill.listen_for_answer = MagicMock(return_value="B")
     skill.voc_match = MagicMock(side_effect=lambda utt, voc: voc == "choice_b" and utt == "B")
     with patch("mathpractice_skill.generate_estimate_problem", return_value=_fixed_estimate_problem()):
         skill.handle_quiz_estimate(_msg())
@@ -238,7 +238,7 @@ def test_quiz_estimate_correct_number_spoken_instead_of_letter_still_counts(skil
     """Saying the number itself ('1925000') instead of the letter
     should still be graded correct, per issue #8's fallback."""
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="1925000")
+    skill.listen_for_answer = MagicMock(return_value="1925000")
     skill.voc_match = MagicMock(return_value=False)  # doesn't match any letter voc
     with patch("mathpractice_skill.generate_estimate_problem", return_value=_fixed_estimate_problem()):
         skill.handle_quiz_estimate(_msg())
@@ -248,7 +248,7 @@ def test_quiz_estimate_correct_number_spoken_instead_of_letter_still_counts(skil
 
 def test_quiz_estimate_wrong_letter_speaks_estimate_incorrect_with_correct_choice(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="A")
+    skill.listen_for_answer = MagicMock(return_value="A")
     skill.voc_match = MagicMock(side_effect=lambda utt, voc: voc == "choice_a" and utt == "A")
     with patch("mathpractice_skill.generate_estimate_problem", return_value=_fixed_estimate_problem()):
         skill.handle_quiz_estimate(_msg())
@@ -263,12 +263,12 @@ def test_quiz_decimal_uses_existing_question_dialog_and_grades_with_epsilon(skil
     dialog file), and treats a closely-matching float as correct even
     if it's not bit-for-bit equal, per DECIMAL_GRADING_EPSILON."""
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="9.8")
+    skill.listen_for_answer = MagicMock(return_value="9.8")
     with patch("mathpractice_skill.generate_decimal_problem", return_value=(7.3, 2.5, 9.8)):
         skill.handle_quiz_decimal(_msg(operation="addition"))
-    dialog_name = skill.get_response.call_args_list[0][1]["dialog"]
+    dialog_name = skill.listen_for_answer.call_args_list[0][1]["dialog"]
     assert dialog_name == "quiz_question_add"
-    data = skill.get_response.call_args_list[0][1]["data"]
+    data = skill.listen_for_answer.call_args_list[0][1]["data"]
     assert data == {"a": 7.3, "b": 2.5}
     correct_calls = [c for c in skill.speak_dialog.call_args_list if c[0][0] == "quiz_correct"]
     assert len(correct_calls) == 5
@@ -276,7 +276,7 @@ def test_quiz_decimal_uses_existing_question_dialog_and_grades_with_epsilon(skil
 
 def test_quiz_decimal_wrong_answer_speaks_quiz_incorrect(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="0")
+    skill.listen_for_answer = MagicMock(return_value="0")
     with patch("mathpractice_skill.generate_decimal_problem", return_value=(7.3, 2.5, 9.8)):
         skill.handle_quiz_decimal(_msg(operation="addition"))
     final_call = skill.speak_dialog.call_args_list[-1]
@@ -285,16 +285,16 @@ def test_quiz_decimal_wrong_answer_speaks_quiz_incorrect(skill):
 
 def test_quiz_decimal_unknown_operation_speaks_error(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock()
+    skill.listen_for_answer = MagicMock()
     skill.handle_quiz_decimal(_msg(operation="calculus"))
     skill.speak_dialog.assert_called_once_with(
         "operation_not_understood", {"operation": "calculus"})
-    skill.get_response.assert_not_called()
+    skill.listen_for_answer.assert_not_called()
 
 
 def test_quiz_decimal_defaults_to_a_random_operation_when_none_given(skill):
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="9.8")
+    skill.listen_for_answer = MagicMock(return_value="9.8")
     with patch("mathpractice_skill.generate_decimal_problem", return_value=(7.3, 2.5, 9.8)):
         skill.handle_quiz_decimal(_msg())
-    assert skill.get_response.call_count == 5
+    assert skill.listen_for_answer.call_count == 5

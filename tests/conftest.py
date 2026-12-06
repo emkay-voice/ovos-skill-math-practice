@@ -35,6 +35,7 @@ def skill(monkeypatch):
     s.status = MagicMock()
     s._bus = MagicMock()
     monkeypatch.setattr(MathPractice, "lang", "en-us", raising=False)
+    monkeypatch.setattr(MathPractice, "_auto_register_entity_files", lambda *a, **k: None, raising=False)
     s.res_dir = str(Path(__file__).resolve().parents[1])
     s._lang_resources = {}
     s._taught_facts = []  # normally set by initialize(), which __new__() bypasses
