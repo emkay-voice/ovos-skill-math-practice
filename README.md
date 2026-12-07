@@ -247,6 +247,12 @@ unparseable answer counts as incorrect rather than crashing the quiz.
 - All of the above are the `medium` difficulty ranges - see
   "Difficulty" above for `easy`/`hard`.
 
+## Time to think
+
+An answer is heard without the wake word (`answer_seconds`, 30 seconds),
+however long you think – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening). After a quiet while it says "take your time", then "are you
+still there?".
+
 ## Install
 ```bash
 pip install ovos-skill-math-practice
