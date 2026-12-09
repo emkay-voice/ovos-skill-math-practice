@@ -1,0 +1,16 @@
+{"utterance": "compta fins a deu", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "count_to.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari d'estimació", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "pregunta'm estimacions", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari complet de mates", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "pregunta'm de tot", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari de mates barrejat", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari de mates", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "pregunta'm mates", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "dona'm un problema de mates", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari d'operacions combinades", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "pregunta'm sobre l'ordre de les operacions", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari de la taula del 3", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari de la taula del 3", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_table.intent", "machine_generated": true}
+{"utterance": "pregunta'm sobre el que m'has ensenyat", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "fes-me un qüestionari del que acabo d'aprendre", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "digues la taula del 5", "lang": "ca-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table.intent", "machine_generated": true}

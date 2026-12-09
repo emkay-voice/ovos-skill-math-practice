@@ -1,0 +1,16 @@
+{"utterance": "zähl bis zehn", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "count_to.intent", "machine_generated": true}
+{"utterance": "quiz mich zum schätzen", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "teste mich im schätzen", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "gib mir ein großes mathe quiz", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "quiz mich zu allem", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "gib mir ein gemischtes mathe quiz", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "gib mir ein mathe quiz", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "quiz mich in mathe", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "gib mir eine rechenaufgabe", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "quiz mich zu gemischten rechenarten", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "quiz mich zu punkt vor strich", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "quiz mich zu prozent", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation.intent", "machine_generated": true}
+{"utterance": "quiz mich zum 3er einmaleins", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_table.intent", "machine_generated": true}
+{"utterance": "quiz mich zu dem was du mir beigebracht hast", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "quiz mich zu dem was ich gerade gelernt habe", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "sag das 5er einmaleins", "lang": "de-DE", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table.intent", "machine_generated": true}

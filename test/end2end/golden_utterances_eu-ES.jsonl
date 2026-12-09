@@ -1,0 +1,15 @@
+{"utterance": "zenbatu hamar arte", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "count_to.intent", "machine_generated": true}
+{"utterance": "egin estimazio galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "galdetu estimazioak", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "egin matematika galdetegi oso bat", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "galdetu denetarik", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "egin matematika galdetegi nahasi bat", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "egin matematika galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "galdetu matematika", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "eman matematika ariketa bat", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "egin eragiketa nahasien galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "galdetu eragiketen ordenari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "egin matematika galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation.intent", "machine_generated": true}
+{"utterance": "galdetu irakatsi didazunari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "egin galdetegi bat ikasi berri dudanari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "esan 5aren biderketa taula", "lang": "eu-ES", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table.intent", "machine_generated": true}

@@ -1,0 +1,16 @@
+{"utterance": "conta fino a dieci", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "count_to.intent", "machine_generated": true}
+{"utterance": "fammi un quiz di stima", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "interrogami sulle stime", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_estimate.intent", "machine_generated": true}
+{"utterance": "fammi un quiz di matematica completo", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "interrogami su tutto", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "fammi un quiz di matematica misto", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_full.intent", "machine_generated": true}
+{"utterance": "fammi un quiz di matematica", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "interrogami di matematica", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "dammi un problema di matematica", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_general.intent", "machine_generated": true}
+{"utterance": "fammi un quiz di operazioni miste", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "interrogami sull'ordine delle operazioni", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_mixed.intent", "machine_generated": true}
+{"utterance": "fammi un quiz di percentuali", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_operation.intent", "machine_generated": true}
+{"utterance": "fammi un quiz sulla tabellina del 3", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_table.intent", "machine_generated": true}
+{"utterance": "interrogami su quello che mi hai insegnato", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "fammi un quiz su quello che ho appena imparato", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "di' la tabellina del 5", "lang": "it-IT", "skill_id": "ovos-skill-math-practice.emkay-voice", "intent_label": "recite_table.intent", "machine_generated": true}
