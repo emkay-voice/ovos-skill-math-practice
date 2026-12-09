@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#DB4062' width='50' height='50' style='vertical-align:bottom'/> Math Practice
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/icon.png' card_color='#DB4062' width='50' height='50' style='vertical-align:bottom'/> Math Practice
 
 Math practice for kids (and anyone else) - counting, times table
 recitation, and interactive arithmetic quizzes across all four basic
@@ -39,7 +39,7 @@ so you don't have to remember them while you think; reciting a times table
 shows the table, teaching lights it row by row, and counting fills a
 hundred square. Without a screen it is the same quiz by voice.
 
-<p align="center"><img src="docs/screens.svg" width="900" alt="Six screens: 7 × 8 = ?; 4 × 6 = 24 with a grid of 24 dots; 13 − 5 = 8 with five dots crossed out; an estimation question with three choices, the right one green and the wrong pick red; the seven times table with 4 × 7 = 28 lit; a hundred square with 37 squares lit."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-math-practice/main/docs/screens.svg" width="900" alt="Six screens: 7 × 8 = ?; 4 × 6 = 24 with a grid of 24 dots; 13 − 5 = 8 with five dots crossed out; an estimation question with three choices, the right one green and the wrong pick red; the seven times table with 4 × 7 = 28 lit; a hundred square with 37 squares lit."></p>
 
 Only numbers and the signs + − × ÷ % are drawn, written the language's way
 (7,5 in Danish), so the board reads the same in every language. The
@@ -260,7 +260,7 @@ pip install ovos-skill-math-practice
 
 ## Development
 
-See [DEVELOPMENT.md](DEVELOPMENT.md).
+See [DEVELOPMENT.md](https://github.com/emkay-voice/ovos-skill-math-practice/blob/main/DEVELOPMENT.md).
 
 ## Category
 **Education**
